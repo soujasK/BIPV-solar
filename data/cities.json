@@ -1,0 +1,288 @@
+{
+  "metadata": {
+    "status": "City centre coordinates and timezones are real; building geometry within each city is SIMULATED (see buildings.geojson metadata). Solar climatology per city is REAL, retrieved from the NASA POWER Climatology API.",
+    "generator": "scripts/generate_demo_data.py"
+  },
+  "cities": [
+    {
+      "code": "BBS",
+      "name": "Bhubaneswar",
+      "state": "Odisha",
+      "country": "India",
+      "center_lat": 20.2961,
+      "center_lon": 85.8245,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_bhubaneswar.json"
+    },
+    {
+      "code": "JAI",
+      "name": "Jaipur",
+      "state": "Rajasthan",
+      "country": "India",
+      "center_lat": 26.9124,
+      "center_lon": 75.7873,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_jaipur.json"
+    },
+    {
+      "code": "AMD",
+      "name": "Ahmedabad",
+      "state": "Gujarat",
+      "country": "India",
+      "center_lat": 23.0225,
+      "center_lon": 72.5714,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_ahmedabad.json"
+    },
+    {
+      "code": "BLR",
+      "name": "Bengaluru",
+      "state": "Karnataka",
+      "country": "India",
+      "center_lat": 12.9716,
+      "center_lon": 77.5946,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_bengaluru.json"
+    },
+    {
+      "code": "PUN",
+      "name": "Pune",
+      "state": "Maharashtra",
+      "country": "India",
+      "center_lat": 18.5204,
+      "center_lon": 73.8567,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_pune.json"
+    },
+    {
+      "code": "VSK",
+      "name": "Visakhapatnam",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "center_lat": 17.6868,
+      "center_lon": 83.2185,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_visakhapatnam.json"
+    },
+    {
+      "code": "ITN",
+      "name": "Itanagar",
+      "state": "Arunachal Pradesh",
+      "country": "India",
+      "center_lat": 27.0844,
+      "center_lon": 93.6053,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_itanagar.json"
+    },
+    {
+      "code": "GUW",
+      "name": "Guwahati",
+      "state": "Assam",
+      "country": "India",
+      "center_lat": 26.1445,
+      "center_lon": 91.7362,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_guwahati.json"
+    },
+    {
+      "code": "PTN",
+      "name": "Patna",
+      "state": "Bihar",
+      "country": "India",
+      "center_lat": 25.5941,
+      "center_lon": 85.1376,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_patna.json"
+    },
+    {
+      "code": "RAI",
+      "name": "Raipur",
+      "state": "Chhattisgarh",
+      "country": "India",
+      "center_lat": 21.2514,
+      "center_lon": 81.6296,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_raipur.json"
+    },
+    {
+      "code": "PNJ",
+      "name": "Panaji",
+      "state": "Goa",
+      "country": "India",
+      "center_lat": 15.4909,
+      "center_lon": 73.8278,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_panaji.json"
+    },
+    {
+      "code": "GGN",
+      "name": "Gurugram",
+      "state": "Haryana",
+      "country": "India",
+      "center_lat": 28.4595,
+      "center_lon": 77.0266,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_gurugram.json"
+    },
+    {
+      "code": "SML",
+      "name": "Shimla",
+      "state": "Himachal Pradesh",
+      "country": "India",
+      "center_lat": 31.1048,
+      "center_lon": 77.1734,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_shimla.json"
+    },
+    {
+      "code": "RNC",
+      "name": "Ranchi",
+      "state": "Jharkhand",
+      "country": "India",
+      "center_lat": 23.3441,
+      "center_lon": 85.3096,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_ranchi.json"
+    },
+    {
+      "code": "KOC",
+      "name": "Kochi",
+      "state": "Kerala",
+      "country": "India",
+      "center_lat": 9.9312,
+      "center_lon": 76.2673,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_kochi.json"
+    },
+    {
+      "code": "BHO",
+      "name": "Bhopal",
+      "state": "Madhya Pradesh",
+      "country": "India",
+      "center_lat": 23.2599,
+      "center_lon": 77.4126,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_bhopal.json"
+    },
+    {
+      "code": "IMP",
+      "name": "Imphal",
+      "state": "Manipur",
+      "country": "India",
+      "center_lat": 24.8170,
+      "center_lon": 93.9368,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_imphal.json"
+    },
+    {
+      "code": "SHL",
+      "name": "Shillong",
+      "state": "Meghalaya",
+      "country": "India",
+      "center_lat": 25.5788,
+      "center_lon": 91.8933,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_shillong.json"
+    },
+    {
+      "code": "AIZ",
+      "name": "Aizawl",
+      "state": "Mizoram",
+      "country": "India",
+      "center_lat": 23.7271,
+      "center_lon": 92.7176,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_aizawl.json"
+    },
+    {
+      "code": "KOH",
+      "name": "Kohima",
+      "state": "Nagaland",
+      "country": "India",
+      "center_lat": 25.6751,
+      "center_lon": 94.1086,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_kohima.json"
+    },
+    {
+      "code": "LUD",
+      "name": "Ludhiana",
+      "state": "Punjab",
+      "country": "India",
+      "center_lat": 30.9010,
+      "center_lon": 75.8573,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_ludhiana.json"
+    },
+    {
+      "code": "GTK",
+      "name": "Gangtok",
+      "state": "Sikkim",
+      "country": "India",
+      "center_lat": 27.3389,
+      "center_lon": 88.6065,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_gangtok.json"
+    },
+    {
+      "code": "MAA",
+      "name": "Chennai",
+      "state": "Tamil Nadu",
+      "country": "India",
+      "center_lat": 13.0827,
+      "center_lon": 80.2707,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_chennai.json"
+    },
+    {
+      "code": "HYD",
+      "name": "Hyderabad",
+      "state": "Telangana",
+      "country": "India",
+      "center_lat": 17.3850,
+      "center_lon": 78.4867,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_hyderabad.json"
+    },
+    {
+      "code": "AGT",
+      "name": "Agartala",
+      "state": "Tripura",
+      "country": "India",
+      "center_lat": 23.8315,
+      "center_lon": 91.2868,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_agartala.json"
+    },
+    {
+      "code": "LKO",
+      "name": "Lucknow",
+      "state": "Uttar Pradesh",
+      "country": "India",
+      "center_lat": 26.8467,
+      "center_lon": 80.9462,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_lucknow.json"
+    },
+    {
+      "code": "DDN",
+      "name": "Dehradun",
+      "state": "Uttarakhand",
+      "country": "India",
+      "center_lat": 30.3165,
+      "center_lon": 78.0322,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_dehradun.json"
+    },
+    {
+      "code": "KOL",
+      "name": "Kolkata",
+      "state": "West Bengal",
+      "country": "India",
+      "center_lat": 22.5726,
+      "center_lon": 88.3639,
+      "timezone": "Asia/Kolkata",
+      "climatology_file": "nasa_power_climatology_kolkata.json"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+.venv_test/
+*.egg-info/
+*.egg
+.eggs/
+build/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.tox/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+dist/
+*.tsbuildinfo
+.eslintcache
+.npm/
+npm-debug.log*
+yarn-error.log*
+coverage/
+
+# Playwright (used ad hoc for screenshots/demo recording -- these are
+# local run artifacts, not source, if anyone runs it from a checkout)
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+backend/.env
+*.pem
+*.key
+
+# Demo recordings -- large binary artifacts (the walkthrough video is
+# 40MB+), regenerable via a Playwright script, not source. Applies
+# repo-wide, but the only one that currently exists is
+# demo_video/solarcity_walkthrough.webm. narration_script.md stays
+# tracked -- it's small, hand-authored reference text, not a recording.
+*.webm
+*.mp4
+*.mov
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Misc temp/backup files
+*.tmp
+*.temp
+*.bak
+.cache/

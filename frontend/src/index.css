@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/*
+  SolarCity 3D design tokens.
+
+  Dark-only by deliberate choice: this is a professional geospatial/GIS
+  operations product (in the spirit of Kepler.gl, CARTO, Mapbox Studio),
+  and the 3D Cesium city is the centerpiece -- extruded, colour-coded
+  buildings read dramatically better against a dark basemap than a light
+  one. Every token below was contrast/CVD-checked against these exact
+  surfaces (see the palette validation notes in docs/methodology.md).
+*/
+@theme {
+  --color-bg: #0a0e16;
+  --color-panel: #12161f;
+  --color-panel-elevated: #171c28;
+  --color-panel-hover: #1b2130;
+
+  --color-text-primary: #f2f4f7;
+  --color-text-secondary: #97a1b3;
+  /* Brightened from #66707f -- that shade read at 3.4-3.85:1 against the
+     panel surfaces, below WCAG AA's 4.5:1 floor for normal text (it only
+     cleared the lower 3:1 bar meant for large/bold text or UI chrome).
+     Most of this app's --text-muted usage is small (11-12.5px) body/label
+     text, not large text, so it was genuinely hard to read. #7e8998 keeps
+     the same hue -- still visibly one step down from --text-secondary --
+     but clears 4.5:1+ on every panel surface in the app (bg/panel/
+     panel-elevated). */
+  --color-text-muted: #7e8998;
+
+  --color-brand: #f5a524;
+  --color-brand-hover: #ffb84d;
+  --color-brand-active: #d98c0f;
+  --color-accent: #10b981;
+  --color-accent-hover: #34d399;
+
+  /* Fixed-order categorical palette (dark-mode steps), validated against
+     --color-panel (#12161f). Assign in this order, never cycle/reorder
+     per-chart. */
+  --color-cat-1: #3987e5;
+  --color-cat-2: #d95926;
+  --color-cat-3: #199e70;
+  --color-cat-4: #c98500;
+  --color-cat-5: #d55181;
+  --color-cat-6: #52a63a;
+  --color-cat-7: #9085e9;
+  --color-cat-8: #e66767;
+
+  /* Status scale -- fixed meaning, never reused for series identity. */
+  --color-status-good: #0ca30c;
+  --color-status-warning: #fab219;
+  --color-status-serious: #ec835a;
+  --color-status-critical: #d03b3b;
+
+  --font-sans:
+    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-brand) 35%, transparent);
+}
+
+/* Slim, unobtrusive scrollbars that match the dark chrome. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Cesium's own widgets (nav help, credit line) get a minimal dark skin so
+   they don't clash with the rest of the chrome. */
+.cesium-viewer-bottom {
+  display: none !important;
+}
+.cesium-widget-credits {
+  display: none !important;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out;
+}

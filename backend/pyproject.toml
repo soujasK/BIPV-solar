@@ -1,0 +1,12 @@
+[project]
+name = "solarcity-backend"
+version = "0.1.0"
+description = "SolarCity 3D -- FastAPI backend, geospatial engine and solar calculation engine"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.setuptools]
+packages = ["app"]

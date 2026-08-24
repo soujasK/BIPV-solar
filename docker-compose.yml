@@ -1,0 +1,68 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: solarcity-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-solarcity}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-solarcity}
+      POSTGRES_DB: ${POSTGRES_DB:-solarcity}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-solarcity}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: solarcity-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATA_BACKEND: postgis
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-solarcity}:${POSTGRES_PASSWORD:-solarcity}@postgres:5432/${POSTGRES_DB:-solarcity}
+      # JSON array of allowed frontend origins. The default covers only
+      # "both containers on the same machine" -- override for any real
+      # deployment, e.g.: CORS_ORIGINS='["https://your-domain.com"]'
+      CORS_ORIGINS: ${CORS_ORIGINS:-'["http://localhost:5173","http://127.0.0.1:5173"]'}
+      AUTO_SEED: "true"
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # VITE_API_BASE_URL is a BUILD-time value (Vite bakes it into the
+        # static bundle when `vite build` runs inside the image; it is not
+        # read at container runtime, so it cannot live under `environment:`
+        # like a normal env var). Defaults to localhost, which is only
+        # correct when both containers are reached from the same machine
+        # that's running docker-compose -- override this to your real
+        # public backend URL for any non-local deployment, e.g.:
+        #   VITE_API_BASE_URL=https://api.your-domain.com docker compose up --build
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
+    container_name: solarcity-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "5173:5173"
+
+volumes:
+  postgres_data:
